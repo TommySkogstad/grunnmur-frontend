@@ -14,6 +14,7 @@ og prosjektet folger [Semantic Versioning](https://semver.org/).
 - Bumped `brace-expansion` 5.0.9 → 5.0.12 for å patche GHSA-6j4f-fj2g-mc7p, GHSA-q2hr-2g5m-vwhr og GHSA-qhr7-859c-m2p7; `overrides`-gulvet er løftet til `^5.0.12`.
 - Bumped `source-map-js` 1.2.1 → 1.2.2 for å patche GHSA-68fv-2mgg-jv7q.
 - Alle tre er transitive devDependencies. Ingen endring i publisert kode. Fixes #326.
+- Bumped `cross-spawn` 7.0.6 → 7.1.2 for å patche GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m og GHSA-m6qr-m48x-3xhh, og `minimatch` 11.0.5 → 11.0.10 for å patche GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75 og GHSA-c859-jr93-m5j4; `overrides`-gulvet for `minimatch` er løftet til `^11.0.10`. Begge er transitive devDependencies via eslint og typescript-eslint, så ingen endring i publisert kode og ingen pilot-migrering i appene. Del av #361.
 
 ## [3.2.0] - 2026-10-04
 
