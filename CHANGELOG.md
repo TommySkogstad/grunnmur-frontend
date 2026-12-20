@@ -15,6 +15,7 @@ og prosjektet folger [Semantic Versioning](https://semver.org/).
 - Bumped `source-map-js` 1.2.1 → 1.2.2 for å patche GHSA-68fv-2mgg-jv7q.
 - Alle tre er transitive devDependencies. Ingen endring i publisert kode. Fixes #326.
 - Bumped `cross-spawn` 7.0.6 → 7.1.2 for å patche GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m og GHSA-m6qr-m48x-3xhh, og `minimatch` 11.0.5 → 11.0.10 for å patche GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75 og GHSA-c859-jr93-m5j4; `overrides`-gulvet for `minimatch` er løftet til `^11.0.10`. Begge er transitive devDependencies via eslint og typescript-eslint, så ingen endring i publisert kode og ingen pilot-migrering i appene. Del av #361.
+- Bumped `vite` 8.3.4 → 8.4.4 og `rolldown` 1.2.14 → 1.5.1 for å patche GHSA-p4f5-76q4-ffq7 (CVE-2026-140097, står på CISA KEV). Begge er transitive devDependencies via vitest, og hullet krever en dev-server som er eksponert på nettet, noe repoet ikke kjører. Ingen endring i publisert kode og ingen pilot-migrering i appene. Fixes #372.
 
 ## [3.2.0] - 2026-10-04
 
