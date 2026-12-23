@@ -5,9 +5,9 @@ Felles frontend-bibliotek for Kotlin/Ktor-appene i portefoljen. Tilsvarer `grunn
 ## Slik fungerer det
 
 ```mermaid
-%% Avledet fra: src/index.ts, package.json (exports), src/api/apiClient.ts, src/auth/authApi.ts, src/issues/useIssueReport.ts, importene i appenes frontend/src (2026-10-31)
+%% Avledet fra: src/index.ts, package.json (exports), src/api/apiClient.ts, src/auth/authApi.ts, src/issues/useIssueReport.ts, importene i appenes frontend/src (2026-12-23)
 flowchart TB
-  apper["Konsumentapper<br/>biologportal, 6810, styreportal"]
+  apper["Konsumentapper<br/>biologportal, 6810, styreportal, filmhuset"]
 
   subgraph lib["frontend-core"]
     auth["createAuthProvider<br/>createAuthApi"]
@@ -37,6 +37,7 @@ Bruk i appene i dag (fra importene i `frontend/src`):
 | biologportal | `createApiClient`, `ApiError`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider`/`useToast`, `useIssueReport`, `saveBlob`, formatters |
 | 6810 | `createApiClient`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider`/`useToast`, `useIssueReport`, `saveBlob`, formatters |
 | styreportal | Som over, pluss `createAuthApi`, `ConfirmProvider`/`useConfirm`, `EmptyState`, `Skeleton` og `DownloadResult` |
+| filmhuset | `createApiClient`, `ApiError`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider` |
 
 ## Installasjon
 
@@ -132,8 +133,8 @@ const api = createApiClient({
   onUnauthorized: (error) => {  // Kalles ved 401 (med deduplisering)
     window.location.href = '/logg-inn'
   },
-  retryCount: 2,                // Antall retries ved nettverksfeil/5xx — request() retriyer safe methods; formDataRequest() kun POST (default: 0)
-  retryDelay: 500,              // Grunnforsinkelse i ms — dobles eksponentielt (default: 500)
+  retryCount: 2,                // Antall retries ved nettverksfeil, 5xx og 429 — request() retriyer safe methods; formDataRequest() kun POST (default: 0)
+  retryDelay: 500,              // Grunnforsinkelse i ms — dobles eksponentielt; Retry-After i sekunder går foran (default: 500)
 })
 ```
 
@@ -173,6 +174,17 @@ const { blob, filename } = await api.downloadRequest('/rapport/1.pdf')
 saveBlob(blob, filename ?? 'rapport.pdf')
 ```
 
+**`parseContentDispositionFilename(header)`** — samme parser som `downloadRequest`
+bruker, for apper som leser headeren selv. Foretrekker `filename*=UTF-8''...`
+(RFC 5987) foran `filename="..."`, og gir `undefined` når headeren er `null`
+eller mangler filnavn.
+
+```ts
+import { parseContentDispositionFilename } from '@tommyskogstad/frontend-core'
+
+parseContentDispositionFilename('attachment; filename="rapport.pdf"') // 'rapport.pdf'
+```
+
 **`ApiError`** — strukturert feilklasse:
 
 ```ts
@@ -207,7 +219,7 @@ interface MyUser { id: number; email: string; role: string }
 
 const { AuthProvider, useAuth, ProtectedRoute } = createAuthProvider<MyUser>({
   apiClient: api,                         // API-klient fra createApiClient()
-  loginPath: '/logg-inn',                 // Sti til innloggingsside (default: '/login')
+  loginPath: '/logg-inn',                 // Hvor ProtectedRoute sender uinnloggede (default: '/logg-inn')
   onLogout: () => queryClient.clear(),    // Callback ved utlogging
   onSessionError: (error) => {            // Callback for uventede sesjonsfeil (network/5xx)
     logErrorToServer(error)               // Kalles når sessjonssjekk feiler (ikke 401)
@@ -290,13 +302,18 @@ const authApi = createAuthApi(api, {
   verifyCodeEndpoint: '/auth/verify-code',
   meEndpoint: '/auth/me',
   logoutEndpoint: '/auth/logout',
+  sessionEndpoint: '/auth/session',
 })
 
 await authApi.requestCode('ola@example.com')
 const result = await authApi.verifyCode('ola@example.com', '123456')
 const user = await authApi.getMe<MyUser>()
+const session = await authApi.getSession<MyUser>() // { authenticated, user? }
 await authApi.logout()
 ```
+
+`getSession` kaller `sessionEndpoint`, som svarer 2xx både for innloggede og
+anonyme brukere.
 
 ---
 
@@ -530,6 +547,8 @@ import { createProtectedRoute } from '@tommyskogstad/frontend-core'
 import type { ProtectedRouteProps } from '@tommyskogstad/frontend-core'
 
 const ProtectedRoute = createProtectedRoute(useAuth)
+// Valgfritt andre argument setter standard innloggingssti:
+// createProtectedRoute(useAuth, '/login')
 
 // Som layout-route
 <Route element={<ProtectedRoute />}>
@@ -549,7 +568,7 @@ const ProtectedRoute = createProtectedRoute(useAuth)
 
 | Prop | Type | Default | Beskrivelse |
 |------|------|---------|-------------|
-| `loginPath` | `string` | `'/logg-inn'` | Redirect ved uautentisert |
+| `loginPath` | `string` | `loginPath` fra `createAuthProvider()`, ellers `'/logg-inn'` | Redirect ved uautentisert |
 | `roleCheck` | `(user: TUser) => boolean` | — | Valgfri rollesjekk |
 | `unauthorizedPath` | `string` | `loginPath` | Redirect ved feilet rollesjekk |
 | `loadingComponent` | `ReactNode` | `null` | Vises under sessjonssjekk |

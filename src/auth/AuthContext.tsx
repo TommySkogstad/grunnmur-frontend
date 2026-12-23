@@ -54,7 +54,7 @@ export interface AuthContextValue<TUser> {
 export interface AuthProviderConfig<TUser> extends AuthApiConfig {
   /** API-klient fra createApiClient() */
   apiClient: ApiClient
-  /** Sti til innloggingsside (default: '/login') */
+  /** Standard innloggingssti for ProtectedRoute (default: '/logg-inn') */
   loginPath?: string
   /** Callback ved utlogging — f.eks. queryClient.clear() */
   onLogout?: () => void
@@ -85,6 +85,7 @@ export function createAuthProvider<TUser>(config: AuthProviderConfig<TUser>): {
 } {
   const {
     apiClient,
+    loginPath,
     onLogout: onLogoutCallback,
     onSessionError,
     parseUser,
@@ -181,7 +182,7 @@ export function createAuthProvider<TUser>(config: AuthProviderConfig<TUser>): {
     return context
   }
 
-  const ProtectedRoute = createProtectedRoute<TUser>(useAuth)
+  const ProtectedRoute = createProtectedRoute<TUser>(useAuth, loginPath)
 
   return { AuthProvider, useAuth, ProtectedRoute }
 }

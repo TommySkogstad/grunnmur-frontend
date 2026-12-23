@@ -9,6 +9,9 @@ og prosjektet folger [Semantic Versioning](https://semver.org/).
 ### Lagt til
 - axe-tester (`axe-core` som devDependency) for `Modal` og `ConfirmDialog`: ingen tilgjengelighetsbrudd i åpen tilstand, `danger`-variant, `busy` og ventetilstand. Ingen endring i publisert kode. Del av #316.
 
+### Fikset
+- `loginPath` i `createAuthProvider` brukes nå av `ProtectedRoute` når ruten ikke har egen `loginPath`-prop. Før ble den ignorert, og redirecten gikk alltid til `/logg-inn`, som fortsatt er standard. `createProtectedRoute` har fått et valgfritt andre argument for det samme. Fixes #380.
+
 ### Sikkerhet
 - Bumped `undici` 7.29.0 → 7.30.0 for å patche GHSA-2gqq-gqf2-x968, GHSA-2jfj-6hjv-fm6j, GHSA-3wwx-pv8p-q78v, GHSA-3xpg-4rpp-hhhm, GHSA-8436-99hf-9mmv, GHSA-pmjh-fq2x-6v4x, GHSA-r53p-7pc4-xj5r, GHSA-rfgv-xxqx-mfg5, GHSA-rx4f-c7p8-82vq og GHSA-w293-vg96-wgc3.
 - Bumped `brace-expansion` 5.0.9 → 5.0.12 for å patche GHSA-6j4f-fj2g-mc7p, GHSA-q2hr-2g5m-vwhr og GHSA-qhr7-859c-m2p7; `overrides`-gulvet er løftet til `^5.0.12`.
@@ -16,6 +19,7 @@ og prosjektet folger [Semantic Versioning](https://semver.org/).
 - Alle tre er transitive devDependencies. Ingen endring i publisert kode. Fixes #326.
 - Bumped `cross-spawn` 7.0.6 → 7.1.2 for å patche GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m og GHSA-m6qr-m48x-3xhh, og `minimatch` 11.0.5 → 11.0.10 for å patche GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75 og GHSA-c859-jr93-m5j4; `overrides`-gulvet for `minimatch` er løftet til `^11.0.10`. Begge er transitive devDependencies via eslint og typescript-eslint, så ingen endring i publisert kode og ingen pilot-migrering i appene. Del av #361.
 - Bumped `vite` 8.3.4 → 8.4.4 og `rolldown` 1.2.14 → 1.5.1 for å patche GHSA-p4f5-76q4-ffq7 (CVE-2026-140097, står på CISA KEV). Begge er transitive devDependencies via vitest, og hullet krever en dev-server som er eksponert på nettet, noe repoet ikke kjører. Ingen endring i publisert kode og ingen pilot-migrering i appene. Fixes #372.
+- Bumped `semver` 6.3.1 → 6.3.2 for å patche GHSA-rfgr-cjwv-66j6. Transitiv devDependency, så ingen endring i publisert kode. Del av #374.
 
 ## [3.2.0] - 2026-10-04
 
