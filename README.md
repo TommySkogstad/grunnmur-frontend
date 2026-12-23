@@ -568,7 +568,7 @@ const ProtectedRoute = createProtectedRoute(useAuth)
 
 | Prop | Type | Default | Beskrivelse |
 |------|------|---------|-------------|
-| `loginPath` | `string` | `loginPath` fra `createAuthProvider()`, ellers `'/logg-inn'` | Redirect ved uautentisert |
+| `loginPath` | `string` | Andre argument til `createProtectedRoute` (`createAuthProvider()` fyller inn sin `loginPath`), ellers `'/logg-inn'` | Redirect ved uautentisert |
 | `roleCheck` | `(user: TUser) => boolean` | — | Valgfri rollesjekk |
 | `unauthorizedPath` | `string` | `loginPath` | Redirect ved feilet rollesjekk |
 | `loadingComponent` | `ReactNode` | `null` | Vises under sessjonssjekk |

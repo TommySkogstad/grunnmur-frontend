@@ -110,6 +110,10 @@ React-instanser i bundlet (en fra grunnmurs node_modules, en fra konsumentens
 egen) — og alle hooks fra grunnmur (AuthProvider, ErrorBoundary etc.) krasjer
 med `Cannot read properties of null (reading 'useState')` på initial render.
 
+**Unntak — filmhuset:** har `file:.grunnmur` i stedet, og bygger pakken fra den
+faste commiten i filmhusets `frontend/grunnmur.ref`. Endringer her når ikke
+filmhuset før ref-en heves.
+
 **Versjonskrav:** Grunnmur krever peer-pakken `react-router` (ikke lenger
 `react-router-dom`, som er en re-export-shim fjernet i react-router v8 — se
 #257) i range `^7.0.0 || ^8.0.0`, og støtter ikke v6. Konsumentapper som

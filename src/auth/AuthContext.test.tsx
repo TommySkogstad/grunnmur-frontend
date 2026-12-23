@@ -796,9 +796,10 @@ describe('createAuthProvider', () => {
   })
 
   it.each([
-    ['loginPath fra config', '/min-innlogging', 'Egen innlogging'],
-    ['/logg-inn uten loginPath', undefined, 'Standard innlogging'],
-  ])('ProtectedRoute redirecter til %s', async (_navn, loginPath, forventet) => {
+    ['loginPath fra config', '/min-innlogging', undefined, 'Egen innlogging'],
+    ['/logg-inn uten loginPath', undefined, undefined, 'Standard innlogging'],
+    ['loginPath-prop foran config', '/min-innlogging', '/rute-innlogging', 'Rute-innlogging'],
+  ])('ProtectedRoute redirecter til %s', async (_navn, loginPath, propPath, forventet) => {
     vi.mocked(mockClient.request).mockRejectedValue(
       new ApiError('Unauthorized', 401, 'Unauthorized')
     )
@@ -814,7 +815,8 @@ describe('createAuthProvider', () => {
           <Routes>
             <Route path="/logg-inn" element={<p>Standard innlogging</p>} />
             <Route path="/min-innlogging" element={<p>Egen innlogging</p>} />
-            <Route element={<ProtectedRoute />}>
+            <Route path="/rute-innlogging" element={<p>Rute-innlogging</p>} />
+            <Route element={<ProtectedRoute loginPath={propPath} />}>
               <Route path="/dashboard" element={<p>Dashboard</p>} />
             </Route>
           </Routes>

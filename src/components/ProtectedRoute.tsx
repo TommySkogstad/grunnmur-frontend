@@ -27,7 +27,10 @@ import type { AuthContextValue } from '../auth/AuthContext'
 
 /** Props for ProtectedRoute-komponenten */
 export interface ProtectedRouteProps<TUser> {
-  /** Sti til innloggingsside (default: loginPath fra createAuthProvider(), ellers '/logg-inn') */
+  /**
+   * Sti til innloggingsside (default: andre argument til createProtectedRoute(),
+   * som createAuthProvider() fyller med sin loginPath, ellers '/logg-inn')
+   */
   loginPath?: string
   /** Valgfri rollesjekk — returnerer true hvis bruker har tilgang */
   roleCheck?: (user: TUser) => boolean
