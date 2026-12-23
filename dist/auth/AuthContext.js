@@ -36,7 +36,7 @@ import { createProtectedRoute } from '../components/ProtectedRoute';
  * @returns Objekt med AuthProvider-komponent og useAuth-hook
  */
 export function createAuthProvider(config) {
-    const { apiClient, onLogout: onLogoutCallback, onSessionError, parseUser, useSessionEndpoint, ...authApiConfig } = config;
+    const { apiClient, loginPath, onLogout: onLogoutCallback, onSessionError, parseUser, useSessionEndpoint, ...authApiConfig } = config;
     const authApi = createAuthApi(apiClient, authApiConfig);
     // Context med undefined som sentinel for "utenfor provider"
     const AuthContext = createContext(undefined);
@@ -117,6 +117,6 @@ export function createAuthProvider(config) {
         }
         return context;
     }
-    const ProtectedRoute = createProtectedRoute(useAuth);
+    const ProtectedRoute = createProtectedRoute(useAuth, loginPath);
     return { AuthProvider, useAuth, ProtectedRoute };
 }

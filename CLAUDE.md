@@ -11,7 +11,7 @@ Tilsvarer `grunnmur` (Kotlin-bibliotek) for backend, men for React/TypeScript fr
 - **Språk**: TypeScript 6.0+
 - **Framework**: React 18/19
 - **Test**: Vitest + Testing Library
-- **Publisering**: GitHub Packages (privat, @tommyskogstad scope)
+- **Distribusjon**: Publiseres ikke; appene bruker en `file:`-avhengighet (scope `@tommyskogstad`). Repoet er offentlig.
 - **Byggesystem**: tsc (TypeScript compiler)
 
 ## Kommandoer
@@ -55,19 +55,19 @@ npm run lint             # ESLint
 - `onUnauthorized`: callback for 401-håndtering
 - `csrfSource`: `'cookie'` | `'memory'`
 - `basePath`: default `/api`
-- `retryCount`: antall automatiske retries ved nettverksfeil eller 5xx — `request()` retriyer safe methods (GET/HEAD/OPTIONS); `formDataRequest()` retriyer kun POST. PUT/PATCH/DELETE retriyer ikke (ikke idempotente) (default: 0)
-- `retryDelay`: grunnforsinkelse mellom retries i ms — dobles eksponentielt (default: 500)
+- `retryCount`: antall automatiske retries ved nettverksfeil, 5xx eller 429 — `request()` retriyer safe methods (GET/HEAD/OPTIONS); `formDataRequest()` retriyer kun POST. PUT/PATCH/DELETE retriyer ikke (ikke idempotente) (default: 0)
+- `retryDelay`: grunnforsinkelse mellom retries i ms — dobles eksponentielt; `Retry-After` i sekunder går foran (default: 500)
 
 ### AuthContext
 - Generisk User-type: `AuthProvider<TUser>`
-- `loginPath`: f.eks. `/logg-inn`
+- `loginPath`: hvor `ProtectedRoute` sender uinnloggede (default `/logg-inn`)
 - `onLogout`: callback
 - `onSessionError`: callback for uventede sesjonsfeil (network/5xx, ikke 401)
 - `useSessionEndpoint`: flagg — bruk `/auth/session` i stedet for `/me` ved initial sjekk
 - `sessionEndpoint`: konfigurerbar URL for session-endepunkt (default `/auth/session`)
 
 ### ProtectedRoute
-- `loginPath`: konfigurerbar
+- `loginPath`: prop som overstyrer `loginPath` fra `createAuthProvider`
 - `roleCheck`: valgfri callback
 - `unauthorizedPath`: redirect-sti ved feilet rollesjekk (default: loginPath)
 - `loadingComponent`: valgfri spinner
@@ -79,9 +79,7 @@ npm run lint             # ESLint
 | 6810 | In-memory CSRF |
 | styreportal | Multi-tenant (TenantContext) |
 | biologportal | React Query, TOTP, Observer-rolle |
-| maskemester | Claude API-integrasjon, strikkekalkulator |
-| smart-casual | Full integrasjon (auth, API, toast); prod-frontenden er Cloudflare Pages og bygges via egen `npm ci` mot grunnmur-frontend-repoet, mens det gjenværende Docker-oppsettet (burn-in til riving) fortsatt bruker `additional_contexts`/`.dockerignore`-mekanismen |
-| vinforalle | Under oppstart (kun apiClient) |
+| filmhuset | Innlogging via Cloudflare Access (`useSessionEndpoint`, `loginPath` = `/ingen-tilgang`) |
 
 ## Konvensjoner
 
@@ -103,19 +101,14 @@ node_modules/@tanstack
 node_modules/.package-lock.json
 ```
 
-**Hvorfor:** Konsumentapper (biologportal, 6810, styreportal, smart-casual,
-maskemester, vinforalle) bruker oss via `file:../../grunnmur-frontend` og
+**Hvorfor:** Konsumentapper (biologportal, 6810, styreportal, filmhuset)
+bruker oss via `file:../../grunnmur-frontend` og
 kopierer hele denne mappa inn i Docker build-konteksten via
 `additional_contexts` + `COPY --from=grunnmur-frontend`.
 Hvis vår `node_modules/react` følger med, ender konsumenten opp med to
 React-instanser i bundlet (en fra grunnmurs node_modules, en fra konsumentens
 egen) — og alle hooks fra grunnmur (AuthProvider, ErrorBoundary etc.) krasjer
 med `Cannot read properties of null (reading 'useState')` på initial render.
-
-Merk om smart-casual: prod-frontenden bygges på Cloudflare Pages med egen
-`npm ci` (se konsumenttabellen over), men det gjenværende Docker-oppsettet
-(`docker-compose.yml` + `frontend/Dockerfile.dev|prod`, i burn-in til riving)
-bruker fortsatt `additional_contexts` — og er dermed avhengig av denne fila.
 
 **Versjonskrav:** Grunnmur krever peer-pakken `react-router` (ikke lenger
 `react-router-dom`, som er en re-export-shim fjernet i react-router v8 — se

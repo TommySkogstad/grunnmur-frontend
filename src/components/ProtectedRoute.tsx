@@ -27,7 +27,7 @@ import type { AuthContextValue } from '../auth/AuthContext'
 
 /** Props for ProtectedRoute-komponenten */
 export interface ProtectedRouteProps<TUser> {
-  /** Sti til innloggingsside (default: '/logg-inn') */
+  /** Sti til innloggingsside (default: loginPath fra createAuthProvider(), ellers '/logg-inn') */
   loginPath?: string
   /** Valgfri rollesjekk — returnerer true hvis bruker har tilgang */
   roleCheck?: (user: TUser) => boolean
@@ -41,13 +41,15 @@ export interface ProtectedRouteProps<TUser> {
  * Opprett en ProtectedRoute-komponent bundet til en spesifikk useAuth-hook.
  *
  * @param useAuth - useAuth-hook fra createAuthProvider()
+ * @param defaultLoginPath - Innloggingssti når loginPath-prop ikke er satt (default: '/logg-inn')
  * @returns ProtectedRoute React-komponent
  */
 export function createProtectedRoute<TUser>(
-  useAuth: () => AuthContextValue<TUser>
+  useAuth: () => AuthContextValue<TUser>,
+  defaultLoginPath = '/logg-inn'
 ): React.FC<ProtectedRouteProps<TUser>> {
   function ProtectedRoute({
-    loginPath = '/logg-inn',
+    loginPath = defaultLoginPath,
     roleCheck,
     unauthorizedPath,
     loadingComponent,

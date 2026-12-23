@@ -3,6 +3,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, act, waitFor, cleanup } from '@testing-library/react'
+import { MemoryRouter, Routes, Route } from 'react-router'
 import { createAuthProvider } from './AuthContext'
 import { ApiError } from '../api/apiClient'
 import type { ApiClient } from '../api/apiClient'
@@ -792,5 +793,35 @@ describe('createAuthProvider', () => {
     expect(errors).toHaveLength(0)
 
     errorSpy.mockRestore()
+  })
+
+  it.each([
+    ['loginPath fra config', '/min-innlogging', 'Egen innlogging'],
+    ['/logg-inn uten loginPath', undefined, 'Standard innlogging'],
+  ])('ProtectedRoute redirecter til %s', async (_navn, loginPath, forventet) => {
+    vi.mocked(mockClient.request).mockRejectedValue(
+      new ApiError('Unauthorized', 401, 'Unauthorized')
+    )
+
+    const { AuthProvider, ProtectedRoute } = createAuthProvider<TestUser>({
+      apiClient: mockClient,
+      loginPath,
+    })
+
+    render(
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <Routes>
+            <Route path="/logg-inn" element={<p>Standard innlogging</p>} />
+            <Route path="/min-innlogging" element={<p>Egen innlogging</p>} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<p>Dashboard</p>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </AuthProvider>
+    )
+
+    expect(await screen.findByText(forventet)).toBeDefined()
   })
 })

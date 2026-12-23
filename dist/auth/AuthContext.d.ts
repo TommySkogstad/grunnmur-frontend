@@ -47,7 +47,7 @@ export interface AuthContextValue<TUser> {
 export interface AuthProviderConfig<TUser> extends AuthApiConfig {
     /** API-klient fra createApiClient() */
     apiClient: ApiClient;
-    /** Sti til innloggingsside (default: '/login') */
+    /** Standard innloggingssti for ProtectedRoute (default: '/logg-inn') */
     loginPath?: string;
     /** Callback ved utlogging — f.eks. queryClient.clear() */
     onLogout?: () => void;
