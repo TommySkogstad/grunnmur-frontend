@@ -10,7 +10,7 @@
  * Testing: Hvis du trenger fersk formatter-state (f.eks. ved vi.stubGlobal('Intl'...)),
  * bruk vi.resetModules() + dynamisk import for å isolere modulen per test.
  */
-/** Formaterer beløp i NOK: "kr 1 234,50" */
+/** Formaterer beløp i NOK: "1 234,50 kr" */
 export declare function formatCurrency(amount: number): string;
 /** Formaterer dato: "08.04.2026" */
 export declare function formatDate(date: string | Date): string;

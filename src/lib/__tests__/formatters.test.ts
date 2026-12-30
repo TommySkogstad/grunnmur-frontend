@@ -14,9 +14,8 @@ const NUMBER_FMT_CACHE_MAX = 10
 describe('formatCurrency', () => {
   it('formaterer positive beloep i NOK', () => {
     const result = formatCurrency(1234.5)
-    // nb-NO: "kr 1 234,50" (kan variere med non-breaking spaces)
-    expect(result).toMatch(/kr/)
-    expect(result).toMatch(/1\s?234,50/)
+    // Samme som eksemplet i README og JSDoc; Intl bruker non-breaking spaces
+    expect(result.replace(/\s/g, ' ')).toBe('1 234,50 kr')
   })
 
   it('formaterer 0', () => {

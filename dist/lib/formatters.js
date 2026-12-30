@@ -27,7 +27,7 @@ function toDate(input) {
     const d = input instanceof Date ? input : new Date(input);
     return isNaN(d.getTime()) ? null : d;
 }
-/** Formaterer beløp i NOK: "kr 1 234,50" */
+/** Formaterer beløp i NOK: "1 234,50 kr" */
 export function formatCurrency(amount) {
     if (!isFinite(amount))
         return DASH;
