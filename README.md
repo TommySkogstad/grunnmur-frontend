@@ -37,7 +37,7 @@ Bruk i appene i dag (fra importene i `frontend/src`):
 | biologportal | `createApiClient`, `ApiError`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider`/`useToast`, `useIssueReport`, `saveBlob`, formatters |
 | 6810 | `createApiClient`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider`/`useToast`, `useIssueReport`, `saveBlob`, formatters |
 | styreportal | Som over, pluss `createAuthApi`, `ConfirmProvider`/`useConfirm`, `EmptyState`, `Skeleton` og `DownloadResult` |
-| filmhuset | `createApiClient`, `ApiError`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider` |
+| filmhuset | `createApiClient`, `ApiError`, `createAuthProvider`, `createQueryClient`, `ErrorBoundary`, `ToastProvider`, `Modal` |
 
 ## Installasjon
 
@@ -614,7 +614,7 @@ import {
 
 | Funksjon | Eksempel input | Eksempel output |
 |----------|---------------|-----------------|
-| `formatCurrency(amount)` | `1234.5` | `kr 1 234,50` |
+| `formatCurrency(amount)` | `1234.5` | `1 234,50 kr` |
 | `formatDate(date)` | `'2026-04-08'` | `08.04.2026` |
 | `formatDateLong(date)` | `'2026-01-05'` | `5. januar 2026` |
 | `formatDateTime(date)` | `'2026-04-08T14:30:00'` | `08.04.2026, 14:30` |

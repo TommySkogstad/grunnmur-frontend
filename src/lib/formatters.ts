@@ -31,7 +31,7 @@ function toDate(input: string | Date): Date | null {
   return isNaN(d.getTime()) ? null : d
 }
 
-/** Formaterer beløp i NOK: "kr 1 234,50" */
+/** Formaterer beløp i NOK: "1 234,50 kr" */
 export function formatCurrency(amount: number): string {
   if (!isFinite(amount)) return DASH
   currencyFmt ??= new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'NOK' })
